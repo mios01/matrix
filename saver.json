@@ -1,8 +1,8 @@
 {
   "manifest": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Matrix",
-  "description": "Green digital rain falls in columns of katakana and code. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare",
+  "description": "Green digital rain falls in 3D perspective: columns of katakana and code zoom toward the viewer. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare",
   "main": "main.qml",
   "author": "Mikael Österlund",
   "license": "MIT",

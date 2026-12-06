@@ -1,7 +1,7 @@
 import QtQuick 2.4
 
-// The rain field. Glasshouse gives screen savers a 1920x1080 window, but the
-// grid is derived from the actual size so it scales cleanly in the preview.
+// A 3D field of falling code. Columns have depth, perspective-scale toward the
+// viewer, and are periodically shifted horizontally for OLED care.
 Item {
     id: scene
 
@@ -37,39 +37,28 @@ Item {
     })
     property var rainPalette: palettes[paletteName] || palettes.green
 
-    // Keep the rain visually the same from 720p through 4K.
+    // Base glyph grid, scaled with the window height so 1080p and 4K look alike.
     property real scaleFactor: Math.max(0.6, height / 1080)
     property real cellWidth: Math.round(32 * scaleFactor)
     property real cellHeight: Math.round(28 * scaleFactor)
-    property int laneCount: Math.max(1, Math.floor(width / cellWidth))
-    property int columnCount: Math.max(6, Math.floor(laneCount * density))
-    property var laneForColumn: []
 
-    // Every other minute the lit vertical lanes move, so no column burns a
-    // fixed line into the panel.
+    // Perspective depth range. Depth 1 draws at 1:1; smaller depths are nearer
+    // and larger, larger depths are farther and smaller.
+    property real nearDepth: 0.50
+    property real farDepth: 3.0
+    // 135 px/s at depth 1 is 50% faster than the previous 90 px/s baseline.
+    property real fallSpeed: 135
+    property real forwardSpeed: 0.20
+
+    property int columnCount: Math.max(24, Math.floor(112 * density))
     property int shuffleInterval: 120000
+    property int shuffleGeneration: 0
 
-    function reshuffleLanes() {
-        var n = laneCount
-        var m = Math.min(columnCount, n)
-        var lanes = []
-        var i
-        for (i = 0; i < n; i++) lanes.push(i)
-        for (i = n - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1))
-            var t = lanes[i]
-            lanes[i] = lanes[j]
-            lanes[j] = t
-        }
-        laneForColumn = lanes.slice(0, m)
+    function requestShuffle() {
+        shuffleGeneration += 1
     }
 
-    Component.onCompleted: {
-        elapsed = Math.random() * 1000
-        reshuffleLanes()
-    }
-    onLaneCountChanged: reshuffleLanes()
-    onColumnCountChanged: reshuffleLanes()
+    Component.onCompleted: elapsed = Math.random() * 1000
 
     Rectangle {
         anchors.fill: parent
@@ -80,8 +69,8 @@ Item {
         id: rain
         anchors.fill: parent
 
-        // At 65% and below, Glasshouse draws the dim version and lays black
-        // over it for lower brightness steps.
+        // At 65% and below Glasshouse draws this dimmer version and lays
+        // black over it for the lower brightness steps.
         opacity: scene.level ? 1.0 : 0.55
 
         Repeater {
@@ -89,6 +78,7 @@ Item {
             model: scene.columnCount
 
             RainColumn {
+                objectName: "rainColumn"
                 sceneWidth: scene.width
                 sceneHeight: scene.height
                 cellWidth: scene.cellWidth
@@ -96,15 +86,16 @@ Item {
                 scaleFactor: scene.scaleFactor
                 speed: scene.speed
                 colors: scene.rainPalette
-                lane: {
-                    var a = scene.laneForColumn
-                    return (a && a[index] !== undefined) ? a[index] : index % scene.laneCount
-                }
+                nearDepth: scene.nearDepth
+                farDepth: scene.farDepth
+                fallBase: scene.fallSpeed
+                forwardBase: scene.forwardSpeed
+                shuffleGeneration: scene.shuffleGeneration
             }
         }
     }
 
-    // A single 30 fps timer moves every column.
+    // One 30 fps timer moves every column through depth and fall.
     Timer {
         interval: 33
         running: true
@@ -120,10 +111,11 @@ Item {
         }
     }
 
+    // Every other minute, shift every column to a new horizontal position.
     Timer {
         interval: scene.shuffleInterval
         running: true
         repeat: true
-        onTriggered: scene.reshuffleLanes()
+        onTriggered: scene.requestShuffle()
     }
 }

@@ -1,7 +1,8 @@
 # Matrix — Glasshouse screen saver
 
 A fan-made **Matrix digital rain** screen saver for Glasshouse on LG webOS
-TVs, written in pure QML.
+TVs, written in pure QML. The rain is a 3D field: columns sit at different
+depths, scale in perspective, and zoom toward the viewer.
 
 This repository is a fork of [Rezmason/matrix](https://github.com/Rezmason/matrix),
 Rezmason's web-based green code rain. The upstream WebGL project remains in the
@@ -11,7 +12,7 @@ the repository root, not a copy of the upstream renderer.
 
 ![Matrix digital rain](preview.png)
 
-*Classic green, 1920×1080.*
+*Classic green, 3D perspective, 1920×1080.*
 
 ## Support
 
@@ -69,17 +70,27 @@ python3 tools/render_preview.py --width 1920 --height 1080 --no-hud
 python3 tools/render_preview.py --width 3840 --height 2160 --no-hud
 ```
 
-The preview HUD also shows the current resolution, lane count and column
-count.
+The preview HUD also shows the current resolution, column count and 3D depth.
+
+## 3D depth
+
+Columns live at different depths in a perspective field. Farther columns are
+smaller and dimmer; nearer columns are larger and brighter. New drops emerge
+near the vanishing point and zoom outward as they approach, while still falling
+as vertical trails.
+
+The default fall baseline is **135 px/s at depth 1**, 50% faster than the
+1.0.0 rain. The `speed` presets multiply both the fall and the forward zoom.
 
 ## OLED care
 
-- **Every 120 seconds** the columns are reassigned to new vertical lanes and
-  glide there over 1.8 seconds, so no fixed line stays lit.
-- Density stays below 1.0, leaving dark lanes between columns.
+- **Every 120 seconds** every column is shifted to a new horizontal position
+  and glides there over 1.8 seconds, so no fixed line stays lit.
+- The 3D zoom continuously sweeps columns across the panel between shifts.
+- Density stays below 1.0, leaving dark gaps between columns.
 - At `level 0` (65% brightness and below) the whole rain is dimmed to 55%.
 - The background is true black; glyphs are small and continuously mutating.
-- Column lengths, speeds, offsets and lane order are random on every start.
+- Column depths, lengths, speeds and offsets are random on every start.
 - One 30 fps timer drives the rain.
 
 ## Preview on a computer
@@ -99,7 +110,7 @@ Preview controls:
 - Up/Down: speed
 - `P`: cycle green / amber / blue
 - `L`: bright / dim
-- `S`: reshuffle lanes immediately
+- `S`: shift every column to a new horizontal position immediately
 
 Render a still without a display:
 
@@ -112,16 +123,18 @@ python3 tools/render_preview.py --width 3840 --height 2160 --no-hud --out /tmp/m
 
 The manifest presets are the easiest customization. The QML also exposes:
 
-- `Scene.shuffleInterval` — lane rotation, default `120000` ms
+- `Scene.shuffleInterval` — horizontal shift interval, default `120000` ms
+- `Scene.nearDepth` / `farDepth` — perspective depth range
+- `Scene.fallSpeed` / `forwardSpeed` — fall and zoom-toward-viewer speed
 - `Scene.cellWidth` / `cellHeight` — glyph grid, scaled from height
-- `Scene.density` — fraction of lanes used
+- `Scene.density` — number of columns
 - `RainColumn.trailLength` — 10–24 glyphs per column
 - `Scene.palettes` — head, trail and glow colours
 
 ## Status
 
-Local Qt previews have been checked at 1920×1080 and 3840×2160. A TV test on
-the LG OLED65B6ELC (2026 B6E, webOS 26) is pending.
+Local Qt previews of the 3D field have been checked at 1920×1080 and
+3840×2160. A TV test on the LG OLED65B6ELC (2026 B6E, webOS 26) is pending.
 
 The community-catalog entry is prepared in [CATALOG.md](CATALOG.md) and
 `catalog-entry.json`, but **has not been submitted** to
@@ -154,8 +167,8 @@ and assets remain under the upstream MIT [LICENSE](LICENSE).
 | :--- | :--- |
 | `saver.json` | Manifest, presets, author, license |
 | `main.qml` | The TV's screen saver `WebOSWindow` |
-| `Scene.qml` | Grid, palette, lane rotation, 30 fps timer |
-| `RainColumn.qml` | Falling glyph column and trail |
+| `Scene.qml` | 3D field, palette, depth, shuffle, 30 fps timer |
+| `RainColumn.qml` | Depth-scaled falling glyph column and trail |
 | `preview/` | Development harness |
 | `tools/render_preview.py` | Offscreen PNG renderer |
 | `preview.png` | Catalog-style preview |
