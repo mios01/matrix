@@ -1,0 +1,24 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "name": "Matrix",
+  "description": "Green digital rain falls in columns of katakana and code. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare",
+  "main": "main.qml",
+  "author": "Mikael Österlund",
+  "license": "MIT",
+  "requires": { "webos": 4 },
+  "uses": ["level", "choice"],
+  "choices": {
+    "label": "Digital rain",
+    "default": "green1",
+    "options": [
+      { "id": "green1",   "name": "Classic green", "value": "palette=green&speed=1&density=0.72", "group": "Green" },
+      { "id": "greenslow", "name": "Green, slow",   "value": "palette=green&speed=0.65&density=0.72", "group": "Green" },
+      { "id": "greenfast", "name": "Green, fast",   "value": "palette=green&speed=1.45&density=0.72", "group": "Green" },
+      { "id": "greendense", "name": "Green, dense", "value": "palette=green&speed=1&density=0.90", "group": "Green" },
+      { "id": "greensparse", "name": "Green, sparse", "value": "palette=green&speed=1&density=0.45", "group": "Green" },
+      { "id": "amber1",   "name": "Amber",         "value": "palette=amber&speed=1&density=0.72", "group": "Other" },
+      { "id": "blue1",    "name": "Blue",          "value": "palette=blue&speed=1&density=0.72", "group": "Other" }
+    ]
+  }
+}
