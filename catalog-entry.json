@@ -2,21 +2,21 @@
   "kind": "screensaver",
   "id": "matrix",
   "repo": "mios01/matrix",
-  "tag": "v1.0.0",
-  "downloadUrl": "https://github.com/mios01/matrix/releases/download/v1.0.0/Matrix-1.0.0.zip",
-  "sha256": "f456631fab46c2c4182a0bee36719bdeded6287883a8124dcf709083085c975a",
+  "tag": "v1.1.0",
+  "downloadUrl": "https://github.com/mios01/matrix/releases/download/v1.1.0/Matrix-1.1.0.zip",
+  "sha256": "613ee84ba1c14c0afb327e684aec34e71cc8c6b11770632f80226d8b142ee6a1",
   "author": "Mikael Österlund",
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Matrix"
   },
   "description": {
-    "en": "Green digital rain in columns of katakana and code. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare"
+    "en": "Green digital rain in 3D perspective: columns of katakana and code zoom toward the viewer. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare"
   },
-  "previewUrl": "https://raw.githubusercontent.com/mios01/matrix/v1.0.0/preview.png",
+  "previewUrl": "https://raw.githubusercontent.com/mios01/matrix/v1.1.0/preview.png",
   "requires": {
     "webos": 4
   },
-  "size": 5636
+  "size": 6306
 }

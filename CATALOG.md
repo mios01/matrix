@@ -6,12 +6,13 @@ pushed, or opened as a pull request against
 
 ## Release
 
-- **Version:** 1.0.0
-- **Release:** https://github.com/mios01/matrix/releases/tag/v1.0.0
-- **Asset:** `Matrix-1.0.0.zip`
-- **SHA-256:** `f456631fab46c2c4182a0bee36719bdeded6287883a8124dcf709083085c975a`
-- **Size:** 5,636 bytes
-- **Preview:** https://raw.githubusercontent.com/mios01/matrix/v1.0.0/preview.png
+- **Version:** 1.1.0
+- **Release:** https://github.com/mios01/matrix/releases/tag/v1.1.0
+- **Asset:** `Matrix-1.1.0.zip`
+- **SHA-256:** `613ee84ba1c14c0afb327e684aec34e71cc8c6b11770632f80226d8b142ee6a1`
+- **Size:** 6,306 bytes
+- **Preview:** https://raw.githubusercontent.com/mios01/matrix/v1.1.0/preview.png
+- **3D perspective:** columns at different depths scale and zoom toward the viewer; fall baseline is 50% faster than 1.0.0
 
 The release zip is deliberately minimal:
 
@@ -38,23 +39,23 @@ This is the object prepared for `registry.json`, to be inserted after the
   "kind": "screensaver",
   "id": "matrix",
   "repo": "mios01/matrix",
-  "tag": "v1.0.0",
-  "downloadUrl": "https://github.com/mios01/matrix/releases/download/v1.0.0/Matrix-1.0.0.zip",
-  "sha256": "f456631fab46c2c4182a0bee36719bdeded6287883a8124dcf709083085c975a",
+  "tag": "v1.1.0",
+  "downloadUrl": "https://github.com/mios01/matrix/releases/download/v1.1.0/Matrix-1.1.0.zip",
+  "sha256": "613ee84ba1c14c0afb327e684aec34e71cc8c6b11770632f80226d8b142ee6a1",
   "author": "Mikael Österlund",
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Matrix"
   },
   "description": {
-    "en": "Green digital rain in columns of katakana and code. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare"
+    "en": "Green digital rain in 3D perspective: columns of katakana and code zoom toward the viewer. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare"
   },
-  "previewUrl": "https://raw.githubusercontent.com/mios01/matrix/v1.0.0/preview.png",
+  "previewUrl": "https://raw.githubusercontent.com/mios01/matrix/v1.1.0/preview.png",
   "requires": {
     "webos": 4
   },
-  "size": 5636
+  "size": 6306
 }
 ```
 
@@ -71,10 +72,10 @@ python3 scripts/inspect-pr.py --all --out-md /tmp/matrix-pr-report.md
 
 Result:
 
-- `build-catalog.py`: **OK** — catalog built with 6 items including Matrix
+- `build-catalog.py`: **OK** — catalog built with 8 items including Matrix
 - `inspect-pr.py --all`: **PASS**
-- SHA-256 verified — `5,636 B`
-- 6 files / **11.8 KB**
+- SHA-256 verified — `6,306 B`
+- 6 files / **14.2 KB**
 - Flags: **clean**
 - `uses: level, choice`
 - No network, audio, `stats`, `art`, `news`, or TV-service capabilities
@@ -94,18 +95,19 @@ submit the entry. Until then, do not open the catalog PR.
 ```markdown
 ## Add Matrix
 
-**Matrix** is a fan-made Matrix digital-rain screen saver for Glasshouse.
+**Matrix** is a fan-made 3D Matrix digital-rain screen saver for Glasshouse.
 
 - **Source:** https://github.com/mios01/matrix
-- **Release:** https://github.com/mios01/matrix/releases/tag/v1.0.0
-- **Version:** 1.0.0
+- **Release:** https://github.com/mios01/matrix/releases/tag/v1.1.0
+- **Version:** 1.1.0
 - **License:** MIT
 - **Uses:** `level`, `choice`
+- **3D perspective:** columns at different depths scale and zoom toward the viewer
 - **Options:** classic green, green slow/fast/dense/sparse, amber, blue
 - **No network, audio or TV services**
 - **Tested on:** <TV model and webOS version>
-- **SHA-256:** `f456631fab46c2c4182a0bee36719bdeded6287883a8124dcf709083085c975a`
-- **Preview:** https://raw.githubusercontent.com/mios01/matrix/v1.0.0/preview.png
+- **SHA-256:** `613ee84ba1c14c0afb327e684aec34e71cc8c6b11770632f80226d8b142ee6a1`
+- **Preview:** https://raw.githubusercontent.com/mios01/matrix/v1.1.0/preview.png
 
 ### Credits
 
