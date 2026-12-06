@@ -60,24 +60,24 @@ This is the object prepared for `registry.json`, to be inserted after the
 
 ## Local catalog validation
 
-These checks are run against a temporary local clone of the catalog only; no
-branch or pull request is created.
+Validated against a throwaway local clone of the catalog. **No catalog branch,
+commit, or pull request was created.**
 
 ```sh
-# in a throwaway clone of rorygallagher2024/glasshouse-catalog
+# in the throwaway clone, with the Matrix entry added locally
 python3 scripts/build-catalog.py
-python3 scripts/inspect-pr.py --base-ref origin/main --out-md /tmp/matrix-pr.md
+python3 scripts/inspect-pr.py --all --out-md /tmp/matrix-pr-report.md
 ```
 
-Expected result:
+Result:
 
-- `build-catalog.py`: catalog builds with the Matrix entry
-- `inspect-pr.py`: **PASS**
-- SHA-256 verified
-- 6 files / ~12.1 KB
+- `build-catalog.py`: **OK** — catalog built with 6 items including Matrix
+- `inspect-pr.py --all`: **PASS**
+- SHA-256 verified — `5,636 B`
+- 6 files / **11.8 KB**
 - Flags: **clean**
 - `uses: level, choice`
-- No `stats`, `art`, `news`, audio, network or TV-service capabilities
+- No network, audio, `stats`, `art`, `news`, or TV-service capabilities
 
 ## TV test
 
