@@ -46,7 +46,7 @@ under **Screensaver** and press **Start screen saver**:
 
 ```sh
 ssh root@<tv-ip> 'mkdir -p /var/lib/tvweb/screensavers/matrix'
-scp saver.json main.qml Scene.qml RainColumn.qml \
+scp saver.json main.qml Scene.qml RainColumn.qml LICENSE LICENSE-GLASSHOUSE \
   root@<tv-ip>:/var/lib/tvweb/screensavers/matrix/
 ```
 
