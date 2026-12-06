@@ -1,0 +1,22 @@
+{
+  "kind": "screensaver",
+  "id": "matrix",
+  "repo": "mios01/matrix",
+  "tag": "v1.0.0",
+  "downloadUrl": "https://github.com/mios01/matrix/releases/download/v1.0.0/Matrix-1.0.0.zip",
+  "sha256": "f456631fab46c2c4182a0bee36719bdeded6287883a8124dcf709083085c975a",
+  "author": "Mikael Österlund",
+  "license": "MIT",
+  "version": "1.0.0",
+  "name": {
+    "en": "Matrix"
+  },
+  "description": {
+    "en": "Green digital rain in columns of katakana and code. A fan-made Matrix homage with palette, speed and density presets. Support: buymeacoffee.com/mickestare"
+  },
+  "previewUrl": "https://raw.githubusercontent.com/mios01/matrix/v1.0.0/preview.png",
+  "requires": {
+    "webos": 4
+  },
+  "size": 5636
+}
