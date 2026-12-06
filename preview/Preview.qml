@@ -49,7 +49,7 @@ Item {
             font.pixelSize: 16
             lineHeight: 1.35
             text: preview.width + "×" + preview.height
-                  + "  ·  " + rainScene.columnCount + " columns / " + rainScene.laneCount + " lanes"
+                  + "  ·  " + rainScene.columnCount + " columns · 3D depth"
                   + "\n" + preview.paletteName + "  ·  speed ×" + preview.rainSpeed.toFixed(2)
                   + "  ·  density " + preview.rainDensity.toFixed(2)
                   + "\n" + (preview.level ? "bright" : "dim")
@@ -72,7 +72,7 @@ Item {
         } else if (event.key === Qt.Key_L) {
             preview.level = preview.level ? 0 : 1
         } else if (event.key === Qt.Key_S) {
-            rainScene.reshuffleLanes()
+            rainScene.requestShuffle()
         } else {
             return
         }
